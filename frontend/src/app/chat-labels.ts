@@ -1,0 +1,35 @@
+import type { CopilotChatLabels } from "@copilotkit/react-core/v2";
+
+// 社員が目にする文言だけを日本語にする。開発用の Inspector まわりは英語のままにする
+export const chatLabels = {
+  welcomeMessageText: "社内の手続きやルールでお困りですか？",
+  chatInputPlaceholder: "やりたい申請を入力してください",
+  chatDisclaimerText:
+    "AI は間違えることがあります。送信する前に内容を確かめてください。",
+  chatInputToolbarAddButtonLabel: "ファイルを添付",
+  chatInputToolbarSendButtonLabel: "送信",
+  chatInputToolbarStopButtonLabel: "停止",
+  chatInputToolbarStartTranscribeButtonLabel: "音声入力",
+  chatInputToolbarCancelTranscribeButtonLabel: "キャンセル",
+  chatInputToolbarFinishTranscribeButtonLabel: "完了",
+  chatInputToolbarToolsButtonLabel: "ツール",
+  assistantMessageToolbarCopyCodeLabel: "コピー",
+  assistantMessageToolbarCopyCodeCopiedLabel: "コピーしました",
+  assistantMessageToolbarCopyMessageLabel: "コピー",
+  assistantMessageToolbarThumbsUpLabel: "良い回答",
+  assistantMessageToolbarThumbsDownLabel: "良くない回答",
+  assistantMessageFeedbackCommentPlaceholder: "コメント（任意）",
+  assistantMessageFeedbackCommentSubmitLabel: "コメントを送信",
+  assistantMessageToolbarReadAloudLabel: "読み上げ",
+  assistantMessageToolbarRegenerateLabel: "回答を作り直す",
+  userMessageToolbarCopyMessageLabel: "コピー",
+  userMessageToolbarEditMessageLabel: "編集",
+  userMessageToolbarPreviousBranchLabel: "前の回答",
+  userMessageToolbarNextBranchLabel: "次の回答",
+  chatScrollToBottomLabel: "最新のメッセージへ",
+  chatConnectingLabel: "会話を読み込んでいます",
+  reasoningMessageThinkingLabel: "考えています…",
+  attachmentRemoveButtonLabel: "添付を外す",
+  attachmentPlayVideoButtonLabel: "動画を再生",
+  attachmentPreviewCloseButtonLabel: "プレビューを閉じる",
+} satisfies Partial<CopilotChatLabels>;

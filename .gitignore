@@ -1,0 +1,37 @@
+.agents/skills/*
+.claude/skills/*
+
+
+# 秘密情報
+.env
+.env.*
+!.env.example
+.secrets/*
+!.secrets/.gitkeep
+
+# データ（大きいファイルや非公開のデータを誤って入れないため、中身は管理しない）
+data/*
+!data/.gitkeep
+
+# OS とエディタ
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+*.egg-info/
+
+# TypeScript
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+
+# 設計メモと作業計画（リポジトリには入れない）
+docs/superpowers/
+.superpowers/

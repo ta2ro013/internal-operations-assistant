@@ -1,0 +1,31 @@
+[project]
+name = "backoffice"
+version = "0.1.0"
+description = "CopilotKit Generative UI サンプルの社内システム（ダミー）"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.162.7",
+    "uvicorn==0.54.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.29,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+# 公開から7日たっていない版は入れない。不正な版は公開後すぐに見つかって消されることが多いため
+exclude-newer = "7 days"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.16.2",
+    "pyright[nodejs]>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.5",
+]
+
+[tool.pyright]
+include = ["src", "tests"]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "standard"

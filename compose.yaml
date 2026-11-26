@@ -1,0 +1,76 @@
+# ローカルでアプリ一式を起動する。外に見せるのは frontend だけ
+services:
+  aimock:
+    build: ./aimock
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://localhost:4010/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backoffice:
+    build: ./backoffice
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  municipality:
+    build: ./municipality
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  agent:
+    build: ./agent
+    environment:
+      # 既定は aimock。.env の LLM_PROVIDER で openai・azure・anthropic に切り替える
+      LLM_PROVIDER: ${LLM_PROVIDER:-aimock}
+      AIMOCK_URL: http://aimock:4010/v1
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_CHAT_COMPLETION_MODEL: ${OPENAI_CHAT_COMPLETION_MODEL:-}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_CHAT_COMPLETION_MODEL: ${AZURE_OPENAI_CHAT_COMPLETION_MODEL:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_CHAT_MODEL: ${ANTHROPIC_CHAT_MODEL:-}
+      BACKOFFICE_URL: http://backoffice:8000
+      FILING_STEP_DELAY_SECONDS: ${FILING_STEP_DELAY_SECONDS:-1}
+      FILING_PDF_MAX_ATTEMPTS: ${FILING_PDF_MAX_ATTEMPTS:-3}
+      MUNICIPALITY_URL: http://municipality:8000
+      FORM_SEARCH: ${FORM_SEARCH:-dummy}
+      BRAVE_SEARCH_API_KEY: ${BRAVE_SEARCH_API_KEY:-}
+      FORM_SEARCH_SITES: ${FORM_SEARCH_SITES:-lg.jp,go.jp}
+    depends_on:
+      aimock:
+        condition: service_healthy
+      backoffice:
+        condition: service_healthy
+      municipality:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  frontend:
+    build: ./frontend
+    environment:
+      AGENT_URL: http://agent:8000/
+      BACKOFFICE_URL: http://backoffice:8000
+      COPILOTKIT_TELEMETRY_DISABLED: "true"
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      agent:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://localhost:3000/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

@@ -1,0 +1,78 @@
+# just watch で compose.yaml に重ねて使う。コードを保存すると、動いているコンテナに反映する
+services:
+  aimock:
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./aimock/src
+          target: /app/src
+        - action: rebuild
+          path: ./aimock/package.json
+        - action: rebuild
+          path: ./aimock/bun.lock
+        - action: rebuild
+          path: ./aimock/Dockerfile
+
+  backoffice:
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./backoffice/src
+          target: /app/src
+          ignore:
+            - "**/__pycache__/"
+        - action: rebuild
+          path: ./backoffice/pyproject.toml
+        - action: rebuild
+          path: ./backoffice/uv.lock
+        - action: rebuild
+          path: ./backoffice/Dockerfile
+
+  municipality:
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./municipality/src
+          target: /app/src
+          ignore:
+            - "**/__pycache__/"
+        - action: rebuild
+          path: ./municipality/pyproject.toml
+        - action: rebuild
+          path: ./municipality/uv.lock
+        - action: rebuild
+          path: ./municipality/Dockerfile
+
+  agent:
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./agent/src
+          target: /app/src
+          ignore:
+            - "**/__pycache__/"
+        - action: rebuild
+          path: ./agent/pyproject.toml
+        - action: rebuild
+          path: ./agent/uv.lock
+        - action: rebuild
+          path: ./agent/Dockerfile
+
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    develop:
+      watch:
+        # next dev が変更を拾って画面を更新するので、同期するだけでよい
+        - action: sync
+          path: ./frontend/src
+          target: /app/src
+        - action: rebuild
+          path: ./frontend/package.json
+        - action: rebuild
+          path: ./frontend/bun.lock
+        - action: rebuild
+          path: ./frontend/Dockerfile
+        - action: rebuild
+          path: ./frontend/next.config.ts
